@@ -1,6 +1,6 @@
 import { Router, Response } from 'express'
 import { PrismaClient } from '@prisma/client'
-import { v4 as uuidv4 } from 'uuid'
+import { randomUUID } from 'node:crypto'
 import { authenticateToken, requireRole, AuthRequest } from '../middleware/auth.js'
 import { AppError } from '../middleware/errorHandler.js'
 
@@ -89,7 +89,7 @@ router.post('/', requireRole('SUPER_ADMIN', 'ADMIN', 'IT'), async (req: AuthRequ
     throw new AppError('hostname, ipAddress, and os are required', 400)
   }
 
-  const registrationToken = uuidv4()
+  const registrationToken = randomUUID()
 
   const endpoint = await prisma.endpoint.create({
     data: {
