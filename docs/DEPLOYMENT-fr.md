@@ -265,8 +265,8 @@ npm run seed
 
 **Identifiants par defaut de SUPER_ADMIN (a modifier immediatement apres la premiere connexion) :**
 
-- Email : `admin@blacksentinel.io`
-- Mot de passe : `admin123`
+- Email : `setup@blacksentinel.local`
+- Mot de passe : valeur de `ADMIN_PASSWORD` dans `.env`
 
 ### 3.5 Format de la Chaine de Connexion
 
@@ -978,25 +978,13 @@ spec:
 
 ### 8.2 Commandes d'Installation de l'Agent
 
-**Windows (PowerShell) :**
-
-```powershell
-# Executer en tant qu'Administrateur
-irm https://install.blacksentinel.io/agent.ps1 | iex
-```
-
-**Linux (bash) :**
+Il n'existe pas encore d'agent empaqueté. Enregistrez chaque machine depuis votre propre script avec le jeton à usage unique de la console, puis envoyez ses événements à l'API :
 
 ```bash
-# Executer en tant que root
-curl -fsSL https://install.blacksentinel.io/agent.sh | sudo bash
-```
-
-**macOS (bash) :**
-
-```bash
-# Executer en tant que root
-curl -fsSL https://install.blacksentinel.io/agent-mac.sh | sudo bash
+curl -X POST https://guardian.example.com/api/endpoints/agent/register \
+  -H "Authorization: Bearer $GUARDIAN_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"registrationToken":"TOKEN","hostname":"HOSTNAME"}'
 ```
 
 ### 8.3 Configuration de l'Agent
@@ -1507,4 +1495,4 @@ Parametres de requete : `?page=1&limit=20&sort=createdAt&order=desc`
 
 **Fin du Document**
 
-Pour un support supplementaire, contactez : support@blacksentinel.io
+Pour un support supplementaire, contactez : https://blacksentinel.tech/contact/

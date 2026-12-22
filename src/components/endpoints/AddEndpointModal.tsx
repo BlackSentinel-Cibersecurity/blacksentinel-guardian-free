@@ -249,14 +249,14 @@ export default function AddEndpointModal({ isOpen, onClose, onCreated }: AddEndp
                 <div className="space-y-4">
                   <div className="p-3 rounded-lg bg-bs-green/10 border border-bs-green/20">
                     <p className="text-xs text-bs-green">
-                      Registration created for <span className="font-medium">{registration?.hostname}</span>. Share the install command below with the endpoint administrator.
+                      Registration created for <span className="font-medium">{registration?.hostname}</span>. Share the registration command below with the endpoint administrator.
                     </p>
                   </div>
 
                   {registration && (
                     <AgentInstaller
                       registrationToken={registration.registrationToken}
-                      os={registration.os}
+                      hostname={registration.hostname}
                     />
                   )}
 

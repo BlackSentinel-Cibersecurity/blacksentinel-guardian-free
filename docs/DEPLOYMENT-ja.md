@@ -133,7 +133,7 @@ npx prisma migrate deploy
 npm run seed
 ```
 
-**デフォルトSUPER_ADMIN:** admin@blacksentinel.io / admin123 (初回ログイン後変更必須)
+**デフォルトSUPER_ADMIN:** setup@blacksentinel.local / `.env` の `ADMIN_PASSWORD` (初回ログイン後変更必須)
 
 ---
 
@@ -346,19 +346,13 @@ k8s/deployment.yaml を参照してください。構成内容:
 
 ### 8.2 インストールコマンド
 
-```powershell
-# Windows (管理者PowerShell)
-irm https://install.blacksentinel.io/agent.ps1 | iex
-```
+パッケージ化されたエージェントはまだありません。コンソールのワンタイムトークンを使い、独自のスクリプトで各端末を登録してから、イベントを API に送信してください。
 
 ```bash
-# Linux (root)
-curl -fsSL https://install.blacksentinel.io/agent.sh | sudo bash
-```
-
-```bash
-# macOS (root)
-curl -fsSL https://install.blacksentinel.io/agent-mac.sh | sudo bash
+curl -X POST https://guardian.example.com/api/endpoints/agent/register \
+  -H "Authorization: Bearer $GUARDIAN_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"registrationToken":"TOKEN","hostname":"HOSTNAME"}'
 ```
 
 ### 8.3 確認
@@ -539,4 +533,4 @@ cd ../blacksentinel-guardian && git pull && npm ci && npm run build && sudo cp -
 
 ---
 
-ドキュメント終了 | support@blacksentinel.io
+ドキュメント終了 | https://blacksentinel.tech/contact/

@@ -372,10 +372,6 @@ const registrations = {
   async delete(id: string): Promise<void> {
     await request(`/api/registrations/${id}`, { method: 'DELETE' })
   },
-
-  async getInstallCommand(id: string): Promise<{ command: string; token: string }> {
-    return request(`/api/registrations/${id}/install-command`)
-  },
 }
 
 const threats = {

@@ -256,7 +256,7 @@ export default function SettingsPage() {
                       </div>
                       <div>
                         <label className="text-[10px] text-bs-gray-mid uppercase mb-1 block">Username</label>
-                        <input type="text" defaultValue="alerts@blacksentinel.io" className="bs-input text-sm w-full" />
+                        <input type="text" defaultValue="alerts@example.com" className="bs-input text-sm w-full" />
                       </div>
                       <div>
                         <label className="text-[10px] text-bs-gray-mid uppercase mb-1 block">Password</label>
@@ -264,7 +264,7 @@ export default function SettingsPage() {
                       </div>
                       <div>
                         <label className="text-[10px] text-bs-gray-mid uppercase mb-1 block">From Address</label>
-                        <input type="text" defaultValue="BlackSentinel Guardian <alerts@blacksentinel.io>" className="bs-input text-sm w-full" />
+                        <input type="text" defaultValue="BlackSentinel Guardian <alerts@example.com>" className="bs-input text-sm w-full" />
                       </div>
                       <div>
                         <label className="text-[10px] text-bs-gray-mid uppercase mb-1 block">Recipients (comma separated)</label>

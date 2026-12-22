@@ -141,7 +141,7 @@ export default function Login({ onLogin, onSetupMode }: LoginProps) {
                   value={email}
                   onChange={(e) => { setEmail(e.target.value); setError('') }}
                   className="w-full bg-bs-gray-dark border border-bs-gray-mid/30 rounded-lg pl-11 pr-4 py-3 text-bs-white placeholder-bs-gray-mid focus:outline-none focus:border-bs-orange/50 focus:ring-1 focus:ring-bs-orange/20 transition-all"
-                  placeholder="admin@blacksentinel.io"
+                  placeholder="you@example.com"
                 />
               </div>
             </div>

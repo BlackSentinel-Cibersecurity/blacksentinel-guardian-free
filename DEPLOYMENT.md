@@ -209,6 +209,6 @@ server {
 
 ## Support
 
-- Documentation: https://docs.blacksentinel.io
-- Support: support@blacksentinel.io
-- Status: https://status.blacksentinel.io
+- Documentation: https://blacksentinel.tech
+- Support: https://blacksentinel.tech/contact/
+- Status: https://blacksentinel.tech

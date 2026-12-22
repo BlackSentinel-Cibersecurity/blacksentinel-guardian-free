@@ -9,7 +9,7 @@ const configured = process.env.ADMIN_PASSWORD?.trim()
  * the API log on start.
  */
 export const BOOTSTRAP_CREDENTIALS = {
-  email: 'setup@blacksentinel.io',
+  email: 'setup@blacksentinel.local',
   password: configured && configured.length >= 12 ? configured : randomBytes(12).toString('base64url'),
   fromEnv: !!configured && configured.length >= 12,
   name: 'System Setup',

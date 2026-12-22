@@ -356,7 +356,6 @@ export interface EndpointRegistration {
   location: string
   department: string
   registrationToken: string
-  installCommand: string
   status: RegistrationStatus
   registeredAt: Date
   lastHeartbeat: Date | null
