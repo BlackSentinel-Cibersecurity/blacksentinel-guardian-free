@@ -1,6 +1,6 @@
 import { Router, Response } from 'express'
 import { PrismaClient, Role } from '@prisma/client'
-import { v4 as uuidv4 } from 'uuid'
+import { randomUUID } from 'node:crypto'
 import { hashPassword, comparePassword, validatePasswordStrength } from '../utils/password.js'
 import { signAccessToken, signRefreshToken, verifyRefreshToken } from '../utils/jwt.js'
 import { generateMfaSecret, generateQrCode, verifyMfaToken } from '../utils/mfa.js'
@@ -167,7 +167,7 @@ router.post('/bootstrap/complete', authRateLimiter, requireBootstrapSession, asy
     role: user.role,
   })
 
-  const tokenId = uuidv4()
+  const tokenId = randomUUID()
   const refreshToken = signRefreshToken(user.id, tokenId)
 
   const expiresAt = new Date()
@@ -334,7 +334,7 @@ router.post('/login', authRateLimiter, async (req: AuthRequest, res: Response) =
     role: user.role,
   })
 
-  const tokenId = uuidv4()
+  const tokenId = randomUUID()
   const refreshToken = signRefreshToken(user.id, tokenId)
 
   const expiresAt = new Date()
@@ -417,7 +417,7 @@ router.post('/refresh', async (req: AuthRequest, res: Response) => {
     role: storedSession.user.role,
   })
 
-  const newTokenId = uuidv4()
+  const newTokenId = randomUUID()
   const newRefreshToken = signRefreshToken(storedSession.user.id, newTokenId)
 
   const expiresAt = new Date()
@@ -573,7 +573,7 @@ router.post('/mfa/validate', authRateLimiter, async (req: AuthRequest, res: Resp
     role: user.role,
   })
 
-  const tokenId = uuidv4()
+  const tokenId = randomUUID()
   const refreshToken = signRefreshToken(user.id, tokenId)
 
   const expiresAt = new Date()
