@@ -265,8 +265,8 @@ npm run seed
 
 **默认SUPER_ADMIN凭据(首次登录后立即更改):**
 
-- 邮箱: `admin@blacksentinel.io`
-- 密码: `admin123`
+- 邮箱: `setup@blacksentinel.local`
+- 密码: `.env` 中的 `ADMIN_PASSWORD`
 
 ### 3.5 连接字符串格式
 
@@ -978,25 +978,13 @@ spec:
 
 ### 8.2 代理安装命令
 
-**Windows (PowerShell):**
-
-```powershell
-# 以管理员身份运行
-irm https://install.blacksentinel.io/agent.ps1 | iex
-```
-
-**Linux (bash):**
+目前还没有打包好的代理。请使用控制台生成的一次性令牌，通过您自己的脚本注册每台设备，然后将事件发送到 API：
 
 ```bash
-# 以root身份运行
-curl -fsSL https://install.blacksentinel.io/agent.sh | sudo bash
-```
-
-**macOS (bash):**
-
-```bash
-# 以root身份运行
-curl -fsSL https://install.blacksentinel.io/agent-mac.sh | sudo bash
+curl -X POST https://guardian.example.com/api/endpoints/agent/register \
+  -H "Authorization: Bearer $GUARDIAN_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"registrationToken":"TOKEN","hostname":"HOSTNAME"}'
 ```
 
 ### 8.3 代理配置
@@ -1507,4 +1495,4 @@ Authorization: Bearer <JWT_TOKEN>
 
 **文档结束**
 
-如需额外支持,请联系: support@blacksentinel.io
+如需额外支持,请联系: https://blacksentinel.tech/contact/

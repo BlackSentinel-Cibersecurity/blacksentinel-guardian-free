@@ -136,10 +136,10 @@ metadata:
 spec:
   tls:
     - hosts:
-        - guardian.blacksentinel.io
+        - guardian.example.com
       secretName: blacksentinel-tls
   rules:
-    - host: guardian.blacksentinel.io
+    - host: guardian.example.com
       http:
         paths:
           - path: /api

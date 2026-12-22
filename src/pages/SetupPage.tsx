@@ -26,7 +26,7 @@ export default function SetupPage({ onComplete }: SetupPageProps) {
   const [step, setStep] = useState<SetupStep>('welcome')
   // The one-time setup password is ADMIN_PASSWORD from .env, or a random one
   // the API prints once in its log on first start. It is never shipped here.
-  const setupEmail = 'setup@blacksentinel.io'
+  const setupEmail = 'setup@blacksentinel.local'
   const [setupPassword, setSetupPassword] = useState('')
 
   const { bootstrapLogin, bootstrapComplete, isLoading } = useAuth()

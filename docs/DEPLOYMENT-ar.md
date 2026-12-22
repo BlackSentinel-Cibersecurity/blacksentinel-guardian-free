@@ -133,7 +133,7 @@ npx prisma migrate deploy
 npm run seed
 ```
 
-** SUPER_ADMIN الافتراضي:** admin@blacksentinel.io / admin123 (يجب تغييره فور تسجيل الدخول الأول)
+** SUPER_ADMIN الافتراضي:** setup@blacksentinel.local / قيمة `ADMIN_PASSWORD` في `.env` (يجب تغييره فور تسجيل الدخول الأول)
 
 ---
 
@@ -282,19 +282,13 @@ kubectl apply -f k8s/deployment.yaml
 
 ### 8.2 أوامر التثبيت
 
-```powershell
-# Windows (كمسؤول)
-irm https://install.blacksentinel.io/agent.ps1 | iex
-```
+لا يوجد وكيل جاهز للتثبيت بعد. سجّل كل جهاز من برنامجك النصي باستخدام الرمز لمرة واحدة من وحدة التحكم، ثم أرسل أحداثه إلى واجهة API:
 
 ```bash
-# Linux (كجذر)
-curl -fsSL https://install.blacksentinel.io/agent.sh | sudo bash
-```
-
-```bash
-# macOS (كجذر)
-curl -fsSL https://install.blacksentinel.io/agent-mac.sh | sudo bash
+curl -X POST https://guardian.example.com/api/endpoints/agent/register \
+  -H "Authorization: Bearer $GUARDIAN_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"registrationToken":"TOKEN","hostname":"HOSTNAME"}'
 ```
 
 ### 8.3 التحقق
@@ -475,4 +469,4 @@ cd ../blacksentinel-guardian && git pull && npm ci && npm run build && sudo cp -
 
 ---
 
-نهاية الوثيقة | support@blacksentinel.io
+نهاية الوثيقة | https://blacksentinel.tech/contact/

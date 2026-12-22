@@ -39,7 +39,6 @@ router.get('/', async (_req: AuthRequest, res: Response) => {
       location: ep.location,
       department: ep.domain,
       registrationToken: ep.registrationToken || '',
-      installCommand: `curl -sSL https://releases.blacksentinel.io/agent/install.sh | bash -s -- --token ${ep.registrationToken || ''}`,
       status: ep.status === 'ONLINE' ? 'online' :
               ep.status === 'OFFLINE' ? 'offline' :
               ep.agentStatus === 'HEALTHY' ? 'agent_installed' :
@@ -108,7 +107,6 @@ router.post('/', requireRole('SUPER_ADMIN', 'ADMIN', 'IT'), async (req: AuthRequ
       location: endpoint.location,
       department: endpoint.domain,
       registrationToken,
-      installCommand: `curl -sSL https://releases.blacksentinel.io/agent/install.sh | bash -s -- --token ${registrationToken}`,
       status: 'pending_registration',
       registeredAt: endpoint.createdAt,
       lastHeartbeat: null,
@@ -134,27 +132,6 @@ router.delete('/:id', requireRole('SUPER_ADMIN', 'ADMIN', 'IT'), async (req: Aut
   } catch (err) {
     if (err instanceof AppError) throw err
     res.status(500).json({ error: 'Failed to delete registration' })
-  }
-})
-
-router.get('/:id/install-command', async (req: AuthRequest, res: Response) => {
-  try {
-    const endpoint = await prisma.endpoint.findUnique({
-      where: { id: req.params.id },
-      select: { registrationToken: true, hostname: true },
-    })
-
-    if (!endpoint || !endpoint.registrationToken) {
-      throw new AppError('Registration not found', 404)
-    }
-
-    res.json({
-      command: `curl -sSL https://releases.blacksentinel.io/agent/install.sh | bash -s -- --token ${endpoint.registrationToken}`,
-      token: endpoint.registrationToken,
-    })
-  } catch (err) {
-    if (err instanceof AppError) throw err
-    res.status(500).json({ error: 'Failed to get install command' })
   }
 })
 

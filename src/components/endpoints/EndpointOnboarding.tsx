@@ -320,7 +320,7 @@ export default function EndpointOnboarding() {
         >
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-sm font-bold text-bs-white">
-              Install Command — {registrations.find((r) => r.id === expandedInstallerId)?.hostname}
+              Register the agent: {registrations.find((r) => r.id === expandedInstallerId)?.hostname}
             </h3>
             <button
               onClick={() => setExpandedInstallerId(null)}
@@ -332,7 +332,7 @@ export default function EndpointOnboarding() {
           {(() => {
             const reg = registrations.find((r) => r.id === expandedInstallerId)
             if (!reg) return null
-            return <AgentInstaller registrationToken={reg.registrationToken} os={reg.os} />
+            return <AgentInstaller registrationToken={reg.registrationToken} hostname={reg.hostname} />
           })()}
         </motion.div>
       )}
